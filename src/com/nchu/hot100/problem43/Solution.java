@@ -23,7 +23,7 @@ class Solution {
             }
         }
 
-
+        return null;
     }
     public int getSize(ListNode head) {
         int size = 0;
