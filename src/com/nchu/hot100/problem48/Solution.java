@@ -2,6 +2,9 @@ package com.nchu.hot100.problem48;
 
 import com.nchu.hot100.problem8.TreeNode;
 
+import java.util.HashMap;
+import java.util.LinkedList;
+
 /**
  * Definition for a binary tree node.
  * public class TreeNode {
@@ -19,21 +22,22 @@ import com.nchu.hot100.problem8.TreeNode;
  */
 class Solution {
     int ans = 0;
-    public int pathSum(TreeNode root, int targetSum) {
-        return 0;
-
+    public int pathSum(TreeNode root, long targetSum) {
+        HashMap<Long,Integer> map = new HashMap<>();
+        map.put(0L,1);
+        dfs(map,0,targetSum,root);
+        return ans;
     }
-    public int help(TreeNode root, int targetSum) {
-        int sum = 0;
+
+    private void dfs(HashMap<Long, Integer> map, long curSum, long targetSum, TreeNode root) {
         if(root == null) {
-            return sum;
+            return;
         }
-        sum += root.val;
-        int leftSum = help(root.left,targetSum);
-        int rightSum = help(root.right,targetSum);
-        if(sum + leftSum == targetSum) {
-            ans++;
-        }
-        return 0;
+        ans += map.getOrDefault(targetSum - root.val,0);
+        curSum += root.val;
+        map.put(curSum,map.getOrDefault(curSum,0) + 1);
+        dfs(map,curSum,targetSum - curSum,root.left);
+        dfs(map,curSum,targetSum - curSum,root.right);
+        map.put(curSum,map.getOrDefault(curSum,0) - 1);
     }
 }
